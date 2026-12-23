@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Data files keep their exact bytes, because data/MANIFEST.yaml records their SHA-256 hashes.
+data/raw/** -text
+data/processed/** -text
+data/external/** -text

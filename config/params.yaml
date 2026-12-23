@@ -1,0 +1,70 @@
+supply:
+  T0: 72
+  horizons: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  model:
+    max_depth: 4
+    n_estimators: 60
+    learning_rate: 0.08
+    lags: [0, 1, 2, 3, 5, 11]
+demand:
+  hac_lags: 4
+  # Bartlett HAC time convention. 'calendar' weights pairs by their distance in calendar months
+  # (Datta and Du 2012 amplitude-modulated estimator); 'rows' treats rows on
+  # either side of the dropped 2020-04..2021-04 window as neighbours. The primary estimates use
+  # 'calendar'; outputs/model_results/B9*.csv and outputs/tables/C11*.csv report both.
+  hac_time: calendar
+validation:
+  conformal_alpha: 0.05
+  conformal_calibration_months: 36
+
+# Study C: calibrated policy simulation. Every numerical calibration value is computed from
+# the observed data and the Study A and B estimates by scripts/optimization/calibration.py. This section
+# holds only (i) the single literature input, (ii) normative target rules, and (iii) the design
+# of grids, scenarios and sensitivity runs.
+study_c:
+  literature:
+    # Magnitude of the uncompensated own-price elasticity of the group that contains potatoes.
+    aggregate_own_price_elasticity: 0.88
+    citation: >-
+      Lokuge, M. N., Zivkovic, S., Lange, K. and Chidmi, B. (2019). Estimation of a censored food
+      demand system and nutrient elasticities: a cross-sectional analysis of Sri Lanka.
+      International Food and Agribusiness Management Review 22(5), 717-729.
+      doi:10.22434/IFAMR2019.0031
+    location: "Table 4, 'Yams' row, own-price (diagonal) element: -0.88 (significant at 1%)"
+    classification: >-
+      Potatoes are item 503 of the HIES 2012/13 food list, in the 501-509 block (jack, bread fruit,
+      potatoes, sweet potato, manioc, ..., 509 'Other Yams'); Lokuge et al. use HIES 2012/13 and a
+      'Yams' group. The elasticity is conditional on food expenditure (second budgeting stage).
+    # Global-sensitivity band: multipliers on the elasticity. Table 4 reports no standard errors,
+    # so this +/-50% band is an explicit assumption, not a literature value.
+    sensitivity_multipliers: [0.5, 1.5]
+  transmission_spec: "B2a levels"          # Study B row used for price transmission
+  passthrough_admissible: [0.0, 1.0]       # economic support of the levy pass-through phi
+  supply_elasticity: 0.0                   # monthly harvest is predetermined (Study A series)
+  solver_price_bounds: [50, 800]           # real LKR/kg; equilibria outside are flagged
+  targets:
+    floor_quantile: 0.10        # farmer floor: 10th percentile of observed real local retail price
+    pmax_rule: base_average     # consumer ceiling: quantity-weighted average price at calibration point
+    revenue_quantile: 0.50      # fiscal target: median observed real monthly levy revenue
+  headline_rule: weighted       # weighted GP is reported first; all six lexicographic orders in C3b
+  goal_order: [0, 1, 2]         # lexicographic priority: farmer, consumer, fiscal
+  weights: [0.33, 0.33, 0.34]   # weighted-GP weights (normative; swept over the simplex in C5)
+  grid:
+    scl_real: [0.0, 400.0, 2.5]           # real LKR/kg; above every scenario's incidence validity bound
+    quota_multipliers: [0.05, 2.00, 0.05] # multiples of the base import volume (2.00 never binds)
+  simplex_step: 0.1
+  # Robustness of the base harvest (Study A mean is from 2006-2018): an explicit lower stress
+  # level for post-2018 output, in addition to the smallest and largest DCS crop years.
+  base_harvest_stress_mt: [3500]
+  shocks:
+    harvest_model: best_total_mae          # Study A model with lowest mean MAE for Total
+    harvest_horizon: 1
+    harvest_quantiles: [0.10, 0.25, 0.50, 0.75, 0.90]
+    landed_quantiles: [0.10, 0.50, 0.90]
+    sensitivity_quantile_range: [0.10, 0.90]   # same span as the scenario quantiles
+    phi_levels: [0.0, 0.25, 0.50, upper_ci]
+  sensitivity:
+    seed: 42
+    sobol_n: 2048
+    sobol_bootstrap: 200
+    kr_draws: 500

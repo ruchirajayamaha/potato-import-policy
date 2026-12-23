@@ -1,0 +1,16 @@
+# Study C named scenarios. Shock levels are quantiles of observed distributions:
+#   harvest: quantile of the Study A one-month-ahead forecast error for total supply
+#            (scaled by mean monthly supply), or "base" for the calibration point (error 0)
+#   landed:  quantile of real imported retail price / its sample mean (Study B main sample),
+#            or "base" for ratio 1
+#   phi:     "central" (minimum-distance estimate), "upper_ci" (Study B 95% upper bound), or a number
+scenarios:
+  S0_Calibration_Point: {harvest: base, landed: base, phi: central, purpose: "Average month at the calibrated pass-through"}
+  S1_Harvest_Glut: {harvest: 0.90, landed: base, phi: central, purpose: "Harvest at the 90th percentile of forecast errors"}
+  S2_Harvest_Shortfall: {harvest: 0.10, landed: base, phi: central, purpose: "Harvest at the 10th percentile of forecast errors"}
+  S3_High_World_Price: {harvest: base, landed: 0.90, phi: central, purpose: "Landed cost at the 90th percentile"}
+  S4_Low_World_Price: {harvest: base, landed: 0.10, phi: central, purpose: "Landed cost at the 10th percentile"}
+  S5_Glut_x_Low_World_Price: {harvest: 0.90, landed: 0.10, phi: central, purpose: "Large harvest with cheap imports"}
+  S6_Shortfall_x_High_World_Price: {harvest: 0.10, landed: 0.90, phi: central, purpose: "Small harvest with expensive imports"}
+  S7_Zero_Passthrough: {harvest: base, landed: base, phi: 0.0, purpose: "Levy fully absorbed abroad (Study B point estimate truncated at 0)"}
+  S8_Upper_Passthrough: {harvest: base, landed: base, phi: upper_ci, purpose: "Pass-through at the Study B 95% upper bound"}

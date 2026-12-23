@@ -1,0 +1,110 @@
+manifest_version: 3
+description: Observed inputs only. Paths are relative to this manifest; SHA-256 covers the exact file
+  bytes. Regenerate with python scripts/data_preprocessing/build_manifest.py.
+files:
+  potato_supply.csv:
+    path: raw/potato_supply.csv
+    role: Study A supply series
+    source: 'Department of Census and Statistics (DCS), monthly district potato production (Highland Crops:
+      Potato, table CO3-1), collected by the author'
+    evidence: observed
+    unit: metric tons per month
+    notes: Crop-year cross-checks and discrepancies are reported in A0_dcs_cropyear_check.csv. The monthly
+      input ends 2018-05.
+    sha256: 1ba7c1b0c9e601e69e207cf1fe9f10a54e314cf3fb40912397880a6ea16c5b9d
+    n_rows: 139
+    start: 2006-11
+    end: 2018-05
+  potato_price.csv:
+    path: raw/potato_price.csv
+    role: Study B price and import series
+    source: 'Compiled manually by the author from HARTI (Hector Kobbekaduwa Agrarian Research and Training
+      Institute) monthly/weekly Food Information Bulletins: retail prices of local and imported potato
+      (LKR/kg) and import quantity (MT); see documentation/data_documentation.md'
+    evidence: observed
+    unit: LKR/kg nominal; MT
+    notes: 'Retail prices (matches CBSL retail series; see documentation/data_documentation.md). Incomplete
+      in the COVID window 2020-04 to 2021-04: prices missing in 2020-04, 05, 10, 11, 12; import quantity
+      missing in 2020-06 and 2020-10 to 2021-04. Main estimates drop the window and add a post-window
+      dummy; nothing is imputed.'
+    sha256: aa14bf91a8c6dd3e41c2937629f0defc13463c12835dce7328c4a4c4f367375e
+    n_rows: 78
+    start: 2018-06
+    end: 2024-11
+  scl_potato_orders.csv:
+    path: processed/scl_potato_orders.csv
+    role: Special Commodity Levy orders
+    source: Extraordinary Gazettes under the Special Commodity Levy Act No. 48 of 2007 (documents.gov.lk
+      via Internet Archive; Sri Lanka Customs); Global Trade Alert for 5 windows
+    evidence: observed (per-row evidence column)
+    unit: LKR/kg
+    sha256: 9f4e225d9f2d919a5d8c77f1ec376f3f8b720338038a680b8bddb94c88b178f8
+    n_rows: 27
+    start: '2017-11-09'
+    end: '2025-11-25'
+  scl_potato_monthly.csv:
+    path: processed/scl_potato_monthly.csv
+    role: Monthly levy series
+    source: Derived from scl_potato_orders.csv by scripts/data_preprocessing/build_scl_monthly.py
+    evidence: derived
+    unit: LKR/kg
+    sha256: 2f4ea466a52860113c115c90b2d7864f489d3d6412cf57b39a757015c4278fb7
+    n_rows: 97
+    start: 2017-11
+    end: 2025-11
+  ccpi_monthly.csv:
+    path: processed/ccpi_monthly.csv
+    role: Deflator
+    source: DCS Colombo Consumer Price Index, base 2013=100 and 2021=100 (scripts/data_preprocessing/build_ccpi_fx.py)
+    evidence: observed; linked column derived
+    unit: index
+    notes: ccpi_linked_2021_100 chains the 2013 base at Jan 2022 (ratio 0.78472); its 2021 average is
+      112.6, not 100.
+    sha256: 1a91bcd50e75949c4bea1b39d4761e1c46c31ca2ad00d926cb54724d59df8da5
+    n_rows: 155
+    start: 2014-01
+    end: 2026-11
+  usdlkr_monthly.csv:
+    path: processed/usdlkr_monthly.csv
+    role: Exchange rate
+    source: World Bank Global Economic Monitor, DPANUSSPB (CBSL-based)
+    evidence: observed
+    unit: LKR per USD, monthly average
+    sha256: 1ce93f07415e83012d7fc8e9cb744c7ccda239bffef091fed1115d6b7e08c854
+    n_rows: 102
+    start: 2017-01
+    end: 2025-06
+  dcs_potato_production_cropyear.csv:
+    path: processed/dcs_potato_production_cropyear.csv
+    role: Supply integrity check
+    source: 'DCS Highland Crops: Potato, table CO3-1'
+    evidence: observed
+    unit: MT; ha
+    sha256: 3aaf1fac3157202482b8f59c5be88641aaca7e6a763043fff31679fb5a1f93f9
+    n_rows: 12
+    start: '2007'
+    end: 2018p
+  cbsl_potato_prices_monthly.csv:
+    path: processed/cbsl_potato_prices_monthly.csv
+    role: Robustness price series
+    source: CBSL Daily Price Report (Internet Archive captures), monthly means of parsed reports
+    evidence: observed (sampled days; see n_* columns)
+    unit: LKR/kg nominal
+    sha256: dc67e0e2405bd90261e7565e77dc2537f2175d037df0e6c12a4616aa2cf74d65
+    n_rows: 79
+    start: 2018-06
+    end: 2024-12
+  cbsl_potato_prices_daily.csv:
+    path: processed/cbsl_potato_prices_daily.csv
+    role: Robustness price series (daily)
+    source: CBSL Daily Price Report (Internet Archive captures)
+    evidence: observed
+    unit: LKR/kg nominal
+    sha256: 30959be48a490b0c74bf11228df2221b2cdf0662c9f4be8cabebfc4713a01013
+    n_rows: 321
+    start: '2018-06-01'
+    end: '2024-12-31'
+excluded:
+  raw/original_report/combined_series_with_imputed_supply.csv: Q_Local after 2018-05 is model-imputed
+    (not observed); not used.
+  raw/original_report/xgboost_forecast_up_to_2024_dec.csv: Model forecast, not data; not used.
