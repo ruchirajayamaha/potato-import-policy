@@ -6,7 +6,7 @@ How do potato import levies and quotas affect unsold harvest, consumer prices an
 
 ## Start here
 
-This edition contains the code, model settings, tests, citations and input file descriptions. The study observations, original documents, generated results and submitted thesis stay outside this repository. You can run **59 tests** without them. Reproducing the empirical results requires the nine exact input files in the [manifest](data/MANIFEST.yaml).
+This edition contains the code, model settings, tests, citations and input file descriptions. You can also read the [thesis (PDF)](documentation/thesis.pdf). The study observations, original documents and generated results stay outside this repository. You can run **59 tests** without them. Reproducing the empirical results requires the nine exact input files in the [manifest](data/MANIFEST.yaml).
 
 With Python 3.13 in a fresh virtual environment, run these commands from the project root.
 

@@ -10,6 +10,7 @@
 *.xlsx
 *.xls
 *.pdf
+!/documentation/thesis.pdf
 *.tex
 *.html
 *.zip
