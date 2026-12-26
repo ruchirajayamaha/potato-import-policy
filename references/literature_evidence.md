@@ -37,7 +37,7 @@ This document lists the main modelling decisions of the thesis, the alternatives
 | SARIMA airline | included as a fixed benchmark | classical seasonal model |
 | Training-selected SARIMA | added after the main results were known | orders chosen on the first 72 months instead of being fixed |
 | ETS(A,N,A) | added after the main results were known | seasonal exponential smoothing; compared with SARIMA by Agustina et al. (2025) |
-| Direct gradient boosting | included | model of the earlier report; one model per horizon |
+| Direct gradient boosting | included | non-linear effects of lagged supply and season; one model per horizon |
 | Harmonic regression | excluded | spans the same seasonal space as monthly means |
 | Dynamic regression | excluded | no verified monthly covariate for 2006–2018 |
 | Global neural networks | excluded | need a large panel of related series |
